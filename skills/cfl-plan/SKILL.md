@@ -20,6 +20,8 @@ project.
 
 - `templates/PLAN.md` — the plan's sections and the task table. Read before writing the plan.
 - `templates/ADR.md` — an ADR's sections. Read before writing one.
+- `../cfl-scaffold/reference/typescript.md` — the default stack for a TypeScript project, and the
+  files that set each part up. Read at step 2 when the work needs a library the project lacks.
 
 ## Process
 
@@ -41,6 +43,12 @@ Decide the approach: which component the work belongs to, what goes in each laye
 interfaces the use cases need, and what implements them. Keep to the dependency rule the project's
 ADRs state. Research a library or an API when the design depends on how it behaves, and say what
 you found.
+
+In a TypeScript project, a need the project has nothing for yet, such as a database, a server, or
+a front end, takes its default from `../cfl-scaffold/reference/typescript.md` and is set up per
+the file that table names. The plan gives the setup a task of its own, ahead of the tasks that
+use it. A default is not put to the person as a question. They can name another library at any
+time, and that one is used.
 
 A choice that is hard to reverse, such as a storage engine, a framework, a protocol, or a public
 contract, gets an ADR. Put the choice to the person when the project's rules give no default for
