@@ -30,6 +30,10 @@ worker, and this session builds it on the feature branch.
 Two tasks in one wave that will change the same file are not built together. Move one to the next
 wave and say so.
 
+Number the workers of a wave from 1, in the order of their tasks. The run plan that `SKILL.md`
+shows before the build names each worker beside its task and its branch, and the lines that report
+a wave starting and merging use the same names.
+
 ## Before the first wave
 
 - The feature branch is checked out and its working tree is clean.

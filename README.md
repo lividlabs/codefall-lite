@@ -132,6 +132,9 @@ A bug you notice yourself takes two commands:
   that could run together, implement asks.
 - When the rounds end with bugs still open, implement asks whether to go again.
 
+Before it builds, implement shows a run plan: a table of each task, the wave it is in, the agent
+that builds it, and its branch.
+
 ## What a project holds afterward
 
 ```

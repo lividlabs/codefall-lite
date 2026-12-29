@@ -64,6 +64,8 @@ tested.
   say nothing, implement asks.
 - Commits are small and made as the work is finished, so the work can be read as it is completed.
 - Implement opens no pull request.
+- Implement shows the run plan before it builds: each task, its wave, the agent that builds it,
+  and its branch.
 
 **Review and test**
 
@@ -121,6 +123,8 @@ tested.
 - `cfl-test` writes the end-to-end tests. In Codefall, implement writes each test case before the
   code.
 - When the loops end with no bug open, implement says so and does not ask whether to go again.
+- The run plan is shown and not asked about, so building starts without a confirmation. During
+  the build, implement says in one line when each wave starts and when it is merged.
 - Implement runs `cfl-plan` itself when a spec has no plan.
 - A spec and a plan are `Draft` until the person approves them, then `Ready`.
 - Code is grouped by component with the four layers inside each, as in Codefall.
