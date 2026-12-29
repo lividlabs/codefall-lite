@@ -70,7 +70,9 @@ Run the project's tests once, and its build when it has one, to show the setup w
 
 Read `templates/ADR-clean-architecture.md` and write it to `docs/adrs/`, numbered one past the
 highest `ADR-NNN` there, starting at `001`. Fill in the date, the language's way of expressing an
-interface, and the entry point's path.
+interface, the entry point's path, and how the parts are wired. The reference file for the
+language says how. In a language with no reference file, the parts are connected by hand at the
+entry point, unless the person named a container.
 
 Read `templates/AGENTS.md` and write the project's rules from it:
 
