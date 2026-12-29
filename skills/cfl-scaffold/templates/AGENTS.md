@@ -39,6 +39,11 @@ never edited. A decision that changes gets a new ADR that supersedes the old one
 - <how this project wires the parts at the entry point>
 - Naming: the interface is `Thing`, an implementation is `<Qualifier>Thing`.
 
+## Stack
+
+- <concern>: <library>, one line for each thing the project uses, such as "HTTP server: Hono".
+- A library is added here by the skill that sets it up.
+
 ## Tests
 
 - Every task and every fix comes with a test.

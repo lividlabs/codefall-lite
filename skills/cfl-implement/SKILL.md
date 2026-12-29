@@ -25,6 +25,8 @@ person's project.
   fixed. Read before the first bug is fixed.
 - `../cfl-review/SKILL.md` and `../cfl-test/SKILL.md` — the other two steps of a round. Run each
   as a skill where the harness can, or read it and follow it.
+- `../cfl-scaffold/reference/typescript.md` — the default stack for a TypeScript project, and the
+  files that set each part up. Read when a task needs a library the project lacks.
 
 ## What the person says
 
@@ -133,4 +135,7 @@ the branch when the last round left nothing open.
   the default branch. Those are the person's.
 - A problem outside the task being built is not fixed in passing. It is written to `docs/bugs.md`
   with `Found by` set to `implement`, and a later pass fixes it.
-- A task that turns out to need a decision the plan did not make stops and asks the person.
+- A task that turns out to need a decision the plan did not make stops and asks the person. A
+  library a TypeScript project lacks is not such a decision: it is the default from
+  `../cfl-scaffold/reference/typescript.md`, unless the person named another, and it is added to
+  the Stack section of `AGENTS.md`.

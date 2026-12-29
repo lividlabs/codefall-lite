@@ -47,6 +47,13 @@ tested.
   Codefall's rule.
 - A project that is not TypeScript connects its parts by hand at the entry point, unless the
   person names a library to use in the session.
+- A TypeScript project has a default for every part of its stack, and scaffold asks nothing about
+  it. A library the person names replaces a default. The defaults are Node 24, npm, Inversify,
+  Vitest, Prettier, Hono, Zod, Prisma on SQLite, React with Vite and React Router, TanStack Query,
+  Zustand, Tailwind CSS, and Playwright. Inversify, the state libraries, and Playwright come from
+  Codefall, Prisma from the owner, and the owner accepted the rest as proposed.
+- Scaffold sets up what the kind of project uses, at the agent's discretion. A part that turns
+  out to be needed later, such as a database, is added then from the same defaults.
 
 **Implement**
 
@@ -133,4 +140,9 @@ tested.
 - The Codex plugin install was tried on 2026-12-29 from a local checkout with Codex 0.172.0: the
   marketplace was added, `cfl` installed, and Codex listed all seven skills. It has not been tried
   from the published repository.
-- The Inversify setup in the TypeScript reference has not been run in a new project.
+- The TypeScript reference files were run by hand on 2026-12-29, on macOS with Node 24: an API
+  with Inversify, Hono, Zod, and Prisma on SQLite passed its type check and tests and answered
+  requests, a React front end built and passed its test, and both passed as two packages in npm
+  workspaces. No skill has set them up yet, and they have not been run on Linux.
+- Vite's proxy from the front end to the API, and end-to-end tests against their own database
+  file, are described in the reference files and have not been run.
