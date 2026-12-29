@@ -45,6 +45,8 @@ tested.
   session cannot be known ahead of time.
 - A TypeScript project with an app wires its parts with Inversify from the start, which is
   Codefall's rule.
+- A project that is not TypeScript connects its parts by hand at the entry point, unless the
+  person names a library to use in the session.
 
 **Implement**
 
@@ -106,8 +108,6 @@ tested.
 - Implement runs `cfl-plan` itself when a spec has no plan.
 - A spec and a plan are `Draft` until the person approves them, then `Ready`.
 - Code is grouped by component with the four layers inside each, as in Codefall.
-- A JavaScript project, and a project in a language with no reference file, connects its parts
-  by hand at the entry point unless the person names a container.
 - Scaffold writes a `CLAUDE.md` that holds `@AGENTS.md` when the project has none, so Claude Code
   reads the same rules as Codex.
 - The repository root is the plugin, named `cfl`, so the plugin's commands are `/cfl:cfl-specify`
