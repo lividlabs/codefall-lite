@@ -1,0 +1,15 @@
+{
+  "name": "codefall-lite",
+  "description": "codefall-lite: seven skills that take an idea to tested code in a session of about an hour.",
+  "owner": {
+    "name": "Livid Labs",
+    "url": "https://github.com/lividlabs"
+  },
+  "plugins": [
+    {
+      "name": "cfl",
+      "source": "./",
+      "description": "codefall-lite: conceptualize, scaffold, specify, plan, implement, review, and test."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+# Decisions
+
+What was decided about codefall-lite, by whom, and what is still unconfirmed. The first section
+holds the owner's decisions, made between 2026-12-27 and 2026-12-29. The second holds choices made
+while writing the first version that the owner has not confirmed. The third says what has not been
+tested.
+
+## Decided by the owner
+
+**Purpose and name**
+
+- codefall-lite is for a 50-minute interview, or a 40-minute demo or conference talk, where much is
+  unknown until the session starts. In the owner's words: "Taking the elevator pitch sound bites
+  and working them into something that works in 1 hour."
+- The name is codefall-lite, shortened to cfl, and every skill is `cfl-<verb>`. It is inspired by
+  Codefall and stands alone.
+- The repository is public.
+
+**The skills**
+
+- There are seven: conceptualize, scaffold, specify, plan, implement, review, test.
+- The core is spec, then plan, then a loop of implement, review, and test.
+- A skill that does the same job as a Codefall skill keeps its verb.
+- A skill calls out to files beside it, to keep its length reasonable and to give examples of
+  libraries.
+- Templates exist for the concept, the spec, the plan, and the ADR.
+
+**Conceptualize**
+
+- The first step is `cfl-conceptualize`, and it writes `docs/concepts/CONCEPT-NNN-slug.md`. The
+  owner chose "concept" because it is lighter than a vision.
+- It starts from what the person brings, a few ideas and some things to read, and works from
+  there. It has no modes and no required word. The owner expects it is never called with nothing.
+- Its template is flexible: every section is optional, and a section the template does not list is
+  allowed.
+
+**Scaffold**
+
+- There is no init. `cfl-scaffold` takes plain words, such as "a Node.js app", creates the project,
+  and records the architecture. In an existing project with no argument it adds only the rules and
+  the ADR.
+- It is very light, and it keeps the guardrails: Clean Architecture and dependency injection stay.
+- It sets up no boundary linter.
+- Its reference files cover TypeScript, JavaScript, and React only, because the language of a
+  session cannot be known ahead of time.
+
+**Implement**
+
+- Looping is a word on the command: `/cfl-implement [loop] SPEC-001`. Without it, implement runs
+  one pass, and the person runs review and test.
+- Implement asks how many times to loop, and asks whether to go again when the loops end.
+- Waves are an option, with worktrees, on a feature branch. The person says `waves`, and when they
+  say nothing, implement asks.
+- Commits are small and made as the work is finished, so the work can be read as it is completed.
+- Implement opens no pull request.
+
+**Review and test**
+
+- `cfl-review` is its own skill, run between implement and test. A second agent reads the changes
+  against the ADRs and the rules in `AGENTS.md`, and nothing else.
+- Testing end to end stays, and may be the most important part. The tools are the ones Codefall
+  uses.
+
+**Bugs and tasks**
+
+- There is no `cfl-fix`. A bug is specified and implemented like a feature:
+  `/cfl-specify bug <words>` writes the entry, and `/cfl-implement BUG-NNN` fixes it. A bug gets no
+  plan.
+- Bugs live in one file, `docs/bugs.md`, with one heading for each bug. Only the main session
+  writes it.
+- Beads is not used. Tasks live in the plan's table.
+
+**Left out**
+
+- Mock-up, the hook that blocks merges, and a settings file are left out.
+- The person approves the spec and the plan, and nothing else stops for approval.
+
+**Install**
+
+- There is no installer. The skills are installed as a plugin or by hand.
+- The skills work in Claude Code and in Codex.
+- A shared directory is allowed only if it keeps the hand install easy.
+- Documents are numbered as in Codefall.
+
+## Chosen while building, not confirmed
+
+**Open question put to the owner**
+
+- **Wiring.** The scaffold's ADR and its TypeScript reference say the parts are connected by hand
+  at the entry point, and name Inversify as the container to move to when asked. Codefall's rule
+  for a TypeScript project with an app is Inversify from the start. The owner was asked and has
+  not answered. Changing it touches `skills/cfl-scaffold/reference/typescript.md` only.
+
+**Other choices**
+
+- No skill states a time budget or a cap on its questions. Each says to ask only what changes the
+  result.
+- There is no shared directory. A file two skills need lives in the skill that owns it, and the
+  other reaches it as `../cfl-<verb>/reference/<file>`. The bug file's format is in `cfl-specify`.
+- A bug entry's fields are Found by, What happened, What should happen, Evidence, Acceptance
+  criteria, and Fixed in.
+- Implement, or a worker through its report, records a problem it notices outside its task as a
+  bug with `Found by: implement`.
+- Conceptualize draws no mockup unless the person asks for one.
+- Each skill commits the documents it writes, on the current branch, and never pushes.
+- The feature branch is `feat/SPEC-NNN-<slug>`. Worktrees live under `.cfl/`, which is kept out of
+  git through `.git/info/exclude`. A worker's branch is `cfl/SPEC-NNN/<task>`, merged with
+  `--no-ff` so its commits stay visible.
+- The main session makes every worktree and installs its dependencies, in both harnesses.
+- `cfl-test` writes the end-to-end tests. In Codefall, implement writes each test case before the
+  code.
+- When the loops end with no bug open, implement says so and does not ask whether to go again.
+- Implement runs `cfl-plan` itself when a spec has no plan.
+- A spec and a plan are `Draft` until the person approves them, then `Ready`.
+- Code is grouped by component with the four layers inside each, as in Codefall.
+- Scaffold writes a `CLAUDE.md` that holds `@AGENTS.md` when the project has none, so Claude Code
+  reads the same rules as Codex.
+- The repository root is the plugin, named `cfl`, so the plugin's commands are `/cfl:cfl-specify`
+  and so on.
+- The templates are cut down from Codefall's. Acceptance criteria keep the EARS form.
+
+## Not yet tested
+
+- No skill has been run in a session.
+- Waves in Codex start each worker with `codex exec` in a sandbox. The command is taken from
+  Codefall's `run-worker.sh` and has not been run from these skills.
+- Codex's user-level skills directory is taken to be `~/.agents/skills`.
+- The plugin install has not been tried from the published repository.

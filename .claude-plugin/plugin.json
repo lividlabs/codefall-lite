@@ -1,0 +1,16 @@
+{
+  "name": "cfl",
+  "description": "codefall-lite: seven skills that take an idea to tested code in a session of about an hour.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Dave Jensen"
+  },
+  "homepage": "https://github.com/lividlabs/codefall-lite",
+  "repository": "https://github.com/lividlabs/codefall-lite",
+  "license": "MIT",
+  "keywords": [
+    "spec-driven",
+    "workflow",
+    "clean-architecture"
+  ]
+}
