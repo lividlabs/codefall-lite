@@ -56,12 +56,46 @@ go to step 4.
 - The ADRs in `docs/adrs/`.
 - `docs/bugs.md`, for open entries that belong to this spec.
 
-### 2. Confirm the run
+### 2. Show the run plan
 
 Work out what this pass will build: the tasks whose status is `todo`, in the order their
-dependencies allow, then the open bugs. Show it in a few lines, with the waves and how many tasks
-each holds when the plan allows more than one at a time. Then ask, in one question, only what the
-person has not said: waves or serial, and how many rounds.
+dependencies allow, then the open bugs. Work the waves out from the Depends on column, per *What a
+wave is* in `reference/waves.md`, whether or not the pass will run in waves.
+
+When the person has not said waves or serial and a wave holds more than one task, or has said
+`loop` with no number, ask now, in one question, and only for what they have not said. Show the
+waves beside the question, so they can see what the answer buys.
+
+Then show the *run plan*, every time, before anything is built. It says which agent builds each
+task, in which wave, and on which branch:
+
+```
+Run plan: SPEC-001 on feat/SPEC-001-short-links, in waves, 2 rounds
+
+| Wave | Task | What it builds                         | Built by     | Branch          |
+| ---- | ---- | -------------------------------------- | ------------ | --------------- |
+| 1    | T1   | Domain types, the repository interface | this session | the feature one |
+| 2    | T2   | Create a link                          | worker 1     | cfl/SPEC-001/T2 |
+| 2    | T3   | Resolve a link                         | worker 2     | cfl/SPEC-001/T3 |
+| 2    | T4   | The Prisma repository                  | worker 3     | cfl/SPEC-001/T4 |
+| 3    | T5   | Wire the routes and the container      | this session | the feature one |
+
+Workers: 3 subagents, each in a worktree under .cfl/worktrees/
+Then:    2 open bugs (BUG-001, BUG-002), fixed by this session
+Review:  a second agent, read-only, after the build
+Test:    this session, after the review
+```
+
+- A serial pass shows the same table with one wave for each task and `this session` in every
+  row.
+- The Workers line says how the workers run in this harness: subagents, or headless runs of the
+  harness.
+- The Review and Test lines appear only with `loop`.
+- A later round shows its own run plan, with the tasks and bugs that round builds.
+
+The run plan is shown, not asked about. Building starts as soon as it is on the screen, unless a
+question above is still open. During the build, say in one line when each wave starts and when it
+is merged.
 
 Start from a clean working tree. Run `git status --short`, and commit work an earlier step left
 uncommitted, with a message that says what it is, before building anything.
