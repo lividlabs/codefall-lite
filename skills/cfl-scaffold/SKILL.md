@@ -20,8 +20,15 @@ person's project.
 - `templates/ADR-clean-architecture.md` — the ADR this skill writes. Read at step 3.
 - `templates/AGENTS.md` — the rules this skill writes or adds to the project's `AGENTS.md`. Read at
   step 3.
-- `reference/typescript.md` — the layout, the wiring, the commands, and example libraries for a
-  TypeScript, JavaScript, or React project. Read at step 2 when the project is one.
+- `reference/typescript.md` — the default stack for a TypeScript project, what each kind of
+  project gets, the core setup, the layout, and the wiring. Read at step 2 when the project is
+  TypeScript or JavaScript.
+- `reference/typescript-api.md` — the HTTP server and input validation. Read after
+  `typescript.md` for an API, a service, or a backend.
+- `reference/typescript-prisma.md` — the database. Read when something is stored.
+- `reference/typescript-react.md` — the React front end, and the two-package layout for a front
+  end with an API. Read for a front end or a full-stack app.
+- `../cfl-plan/templates/ADR.md` — an ADR's sections. Read when this skill sets up a database.
 
 ## What this skill does not do
 
@@ -50,13 +57,16 @@ that names none, ask once.
 
 Create the smallest project that runs and has a test runner:
 
-- Use the stack's own generator when it has one and the generator is quick. Otherwise write the
-  few files by hand.
-- For TypeScript, JavaScript, or React, read `reference/typescript.md` and follow it.
-- For any other language, follow that language's conventions for a project's files and its test
-  runner, and say what you chose.
-- A library the person named is used. Where they named none, choose one that is widely used and
-  say which.
+- **TypeScript.** Read `reference/typescript.md` and follow it. Ask nothing about the stack:
+  every concern takes the default in its table, and a library the person named replaces that row.
+  Judge from the person's words and the concept which kind of project this is, and set up
+  everything that kind uses, from the other `typescript-*.md` files, so the first feature starts
+  from a stack that runs and passes a test. What the words do not call for, such as a database
+  nobody mentioned, is left out. A later step adds it from the same files when the need appears.
+- **Any other language.** Follow that language's conventions for a project's files and its test
+  runner. Use the stack's own generator when it has one and the generator is quick, and otherwise
+  write the few files by hand. A library the person named is used. Where they named none, choose
+  one that is widely used and say which.
 - Run `git init` when the directory is not a repository, and write a `.gitignore` for the stack.
 
 Lay out the source so the four layers have a place. When the concept or the person's words name
@@ -80,7 +90,11 @@ Read `templates/AGENTS.md` and write the project's rules from it:
 - An `AGENTS.md` exists: add the sections it lacks and change nothing it already says. When a rule
   it holds contradicts the template, show both and ask.
 
-Fill in the Commands section with the commands that run, test, build, and check this project.
+Fill in the Stack section with what was set up, one line for each concern, and the Commands
+section with the commands that run, test, build, and check this project.
+
+When this skill set up a database, write an ADR for it from `../cfl-plan/templates/ADR.md`, as
+the database's reference file says.
 
 When the project has no `CLAUDE.md`, create one that holds the single line `@AGENTS.md`, so a
 harness that reads `CLAUDE.md` loads the same rules.

@@ -160,9 +160,35 @@ Scaffold records Clean Architecture and dependency injection, in any language:
 
 Scaffold installs no linter for these rules. Review is what checks the code against them.
 
-Scaffold carries a reference file for TypeScript, JavaScript, and React, with a layout and example
-libraries. In any other language it follows the language's own conventions and keeps the same
-rules.
+In a language other than TypeScript, scaffold follows the language's own conventions and keeps
+the same rules.
+
+## TypeScript defaults
+
+A TypeScript project asks nothing about its stack. Every concern has a default, and a library you
+name replaces it: `/cfl-scaffold a TypeScript API on Fastify with Postgres` changes two rows and
+keeps the rest.
+
+| Concern | Default |
+| --- | --- |
+| Runtime and package manager | Node 24, npm |
+| Dependency injection | Inversify |
+| Unit tests | Vitest |
+| Formatter | Prettier |
+| HTTP server | Hono |
+| Input validation | Zod |
+| ORM and database | Prisma on SQLite |
+| Front end | React with Vite and React Router |
+| State in React | TanStack Query for server data, Zustand for shared client state, `useState` for the rest |
+| Styling | Tailwind CSS |
+| End-to-end tests | Playwright |
+
+Scaffold sets up what the kind of project uses: an API gets the server, a front end gets React, and
+a full-stack app gets both as two packages. A part nobody mentioned is left out, and plan or
+implement adds it from the same defaults when a spec shows the need, such as a database.
+
+Inversify, the state libraries, and Playwright are Codefall's choices. The rest fill what
+Codefall's TypeScript profile leaves open.
 
 ## How it differs from Codefall
 
