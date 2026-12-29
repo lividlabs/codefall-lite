@@ -140,10 +140,10 @@ tested.
 - Waves in Codex start each worker with `codex exec` in a sandbox. The command is taken from
   Codefall's `run-worker.sh` and has not been run from these skills.
 - Codex's user-level skills directory is taken to be `~/.agents/skills`.
-- The Claude Code plugin install has not been tried from the published repository.
-- The Codex plugin install was tried on 2026-12-29 from a local checkout with Codex 0.172.0: the
-  marketplace was added, `cfl` installed, and Codex listed all seven skills. It has not been tried
-  from the published repository.
+- The plugin install and its update were tried on 2026-12-29 from the published repository, in
+  Claude Code and in Codex 0.172.0, each in a throwaway configuration folder. Both installed
+  `cfl`, and both went from 0.2.0 to 0.2.1 with the commands in the README. In Codex, the update
+  from a local folder was tried as well, and Codex listed all seven skills after the install.
 - The TypeScript reference files were run by hand on 2026-12-29, on macOS with Node 24: an API
   with Inversify, Hono, Zod, and Prisma on SQLite passed its type check and tests and answered
   requests, a React front end built and passed its test, and both passed as two packages in npm
