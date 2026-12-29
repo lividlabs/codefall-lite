@@ -83,6 +83,8 @@ tested.
 
 - There is no installer. The skills are installed as a plugin or by hand.
 - The skills work in Claude Code and in Codex.
+- The repository is a plugin for both: `.claude-plugin/` holds the Claude Code manifests, and
+  `.codex-plugin/plugin.json` with `.agents/plugins/marketplace.json` holds the Codex ones.
 - A shared directory is allowed only if it keeps the hand install easy.
 - Documents are numbered as in Codefall.
 
@@ -110,8 +112,8 @@ tested.
 - Code is grouped by component with the four layers inside each, as in Codefall.
 - Scaffold writes a `CLAUDE.md` that holds `@AGENTS.md` when the project has none, so Claude Code
   reads the same rules as Codex.
-- The repository root is the plugin, named `cfl`, so the plugin's commands are `/cfl:cfl-specify`
-  and so on.
+- The repository root is the plugin in both agents, named `cfl`, so its skills are listed as
+  `cfl:cfl-specify` and so on.
 - The templates are cut down from Codefall's. Acceptance criteria keep the EARS form.
 
 ## Not yet tested
@@ -120,5 +122,8 @@ tested.
 - Waves in Codex start each worker with `codex exec` in a sandbox. The command is taken from
   Codefall's `run-worker.sh` and has not been run from these skills.
 - Codex's user-level skills directory is taken to be `~/.agents/skills`.
-- The plugin install has not been tried from the published repository.
+- The Claude Code plugin install has not been tried from the published repository.
+- The Codex plugin install was tried on 2026-12-29 from a local checkout with Codex 0.172.0: the
+  marketplace was added, `cfl` installed, and Codex listed all seven skills. It has not been tried
+  from the published repository.
 - The Inversify setup in the TypeScript reference has not been run in a new project.

@@ -1,0 +1,20 @@
+{
+  "name": "codefall-lite",
+  "interface": {
+    "displayName": "codefall-lite"
+  },
+  "plugins": [
+    {
+      "name": "cfl",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
