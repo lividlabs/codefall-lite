@@ -76,8 +76,14 @@ project's root. Copy all seven: a skill reads files that sit in its neighbours' 
 In Claude Code the commands are `/cfl-specify` and so on. In Codex, name the skill in your message,
 as `$cfl-specify`.
 
-The skills need `git`. `cfl-test` installs an end-to-end test runner into the project when it has
-none.
+The skills need `git`, with a name and an email set, because every skill commits what it writes:
+
+```sh
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+`cfl-test` installs an end-to-end test runner into the project when it has none.
 
 ## A session
 

@@ -59,16 +59,24 @@ at `001`.
 Keep it small. A session builds what it specifies, so a spec holds what can be built and tested in
 that session, and the rest goes under Out of scope.
 
-### 4. Get it approved
+### 4. Commit the draft
 
-Show the spec with its status `Draft`. Change what the person asks to change. When they approve it,
-set the status to `Ready` with the date, and commit it on the current branch with a `docs:`
-message.
+Commit the spec as soon as it is written, with its status `Draft`, on the current branch, with a
+`docs:` message that names it, such as `docs: add SPEC-001 short links`.
 
-### 5. Report
+- Run `git status --short` after the commit. The files this step wrote are no longer listed.
+- When git refuses the commit, stop and say why, with the fix. Do not go on with the work
+  uncommitted.
 
-Say where the spec is, how many requirements and criteria it holds, and what was assumed. End with
-the next step: `/cfl-plan SPEC-NNN`.
+### 5. Get it approved
+
+Show the spec. Change what the person asks to change, and commit each change. When they approve
+it, set the status to `Ready` with the date and commit that.
+
+### 6. Report
+
+Say where the spec is, its commits' short hashes, how many requirements and criteria it holds, and
+what was assumed. End with the next step: `/cfl-plan SPEC-NNN`.
 
 ## A bug
 
@@ -79,8 +87,10 @@ Read `reference/bugs.md` and `reference/acceptance-criteria.md`.
 2. Write one entry at the end of `docs/bugs.md`, creating the file when it does not exist. The
    entry's `Found by` is `the person`. Its acceptance criteria say what is true once the bug is
    fixed.
-3. Commit the file with a `docs:` message.
-4. Report the bug's identifier. End with the next step: `/cfl-implement BUG-NNN`.
+3. Commit the file with a `docs:` message that names the bug, and run `git status --short` to
+   confirm the file is no longer listed.
+4. Report the bug's identifier and the commit's short hash. End with the next step:
+   `/cfl-implement BUG-NNN`.
 
 A bug gets no spec and no plan.
 
@@ -91,3 +101,6 @@ A bug gets no spec and no plan.
 - A spec names no library, framework, table, or endpoint. Those are `cfl-plan`'s.
 - Never invent a requirement to fill a section. A section with nothing in it is left out.
 - A question nobody answered is listed under Open questions.
+- Everything this skill writes is committed before it reports, and the report gives each commit's
+  short hash. Work is never left uncommitted to wait for an answer.
+- Work an earlier step left uncommitted is committed first, with a message that says what it is.

@@ -91,13 +91,18 @@ Structure section.
 
 ### 4. Commit
 
-Commit everything on the current branch. A new repository's first commit is `chore: set up the
-project`. In an existing project the message is `docs: record the architecture`.
+Check that git has a name and an email before the first commit: `git config user.name` and
+`git config user.email`. When either prints nothing, ask the person for the value and set it with
+`git config --global`. A new machine has neither, and every later commit fails without them.
+
+Commit everything on the current branch, including any document an earlier step left uncommitted.
+A new repository's first commit is `chore: set up the project`. In an existing project the message
+is `docs: record the architecture`. Run `git status --short` afterward. It prints nothing.
 
 ### 5. Report
 
-Say what was created, where the rules and the ADR are, and the commands that run and test the
-project. End with the next step: `/cfl-specify`, with the concept's identifier when there is one.
+Say what was created, the commit's short hash, where the rules and the ADR are, and the commands
+that run and test the project. End with the next step: `/cfl-specify`, with the concept's identifier when there is one.
 
 ## Rules
 
