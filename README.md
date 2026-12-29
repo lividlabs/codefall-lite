@@ -85,6 +85,41 @@ git config --global user.email "you@example.com"
 
 `cfl-test` installs an end-to-end test runner into the project when it has none.
 
+## Updating
+
+Each agent installs a plugin from its own saved copy of this repository. Refresh that copy first,
+or the agent reports that the old version is the latest.
+
+Claude Code:
+
+```sh
+claude plugin marketplace update codefall-lite
+claude plugin update cfl@codefall-lite
+claude plugin list
+```
+
+`claude plugin list` shows the installed version.
+
+Codex, when the marketplace was added by repository name:
+
+```sh
+codex plugin marketplace upgrade codefall-lite
+ls ~/.codex/plugins/cache/codefall-lite/cfl/
+```
+
+The upgrade refreshes the copy and replaces the installed plugin in one step, and the folder's
+name is the installed version. When the marketplace was added from a folder on your machine, the
+upgrade refuses it. Update the folder and add the plugin again:
+
+```sh
+git -C <the folder> pull
+codex plugin add cfl@codefall-lite
+```
+
+A hand install is updated by pulling the repository and copying `skills/cfl-*` again.
+
+Start a new session afterward. A session that is already open keeps the skills it started with.
+
 ## A session
 
 ```
