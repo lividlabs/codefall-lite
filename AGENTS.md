@@ -37,6 +37,8 @@ skills as a plugin or by copying the folders.
 - Documents are numbered: `CONCEPT-NNN`, `SPEC-NNN`, `PLAN-NNN`, `ADR-NNN`, `BUG-NNN`.
 - No skill pushes, opens a pull request, or merges into the default branch.
 - A skill works in Claude Code and in Codex. Where the two differ, the skill gives both ways.
+- The plugin's version is the same in `.claude-plugin/plugin.json` and
+  `.codex-plugin/plugin.json`. Change both together.
 - Beads is not used.
 
 ## Prose

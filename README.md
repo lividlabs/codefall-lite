@@ -39,7 +39,8 @@ Implement, review, and test make one *round*. Bugs from review and test go to on
 
 ## Installation
 
-codefall-lite has no installer. Install it as a Claude Code plugin, or copy the skills by hand.
+codefall-lite has no installer. Install it as a plugin in Claude Code or in Codex, or copy the
+skills by hand.
 
 ### As a Claude Code plugin
 
@@ -48,7 +49,15 @@ codefall-lite has no installer. Install it as a Claude Code plugin, or copy the 
 /plugin install cfl@codefall-lite
 ```
 
-A plugin's commands carry its name, so the skills are `/cfl:cfl-specify` and so on.
+### As a Codex plugin
+
+```sh
+codex plugin marketplace add lividlabs/codefall-lite
+codex plugin add cfl@codefall-lite
+```
+
+A plugin's skills carry its name in both agents, so they are listed as `cfl:cfl-specify` and so
+on.
 
 ### By hand
 
@@ -154,7 +163,7 @@ rules.
 | | Codefall | codefall-lite |
 | --- | --- | --- |
 | Meant for | code you ship and maintain | a session of about an hour |
-| Setup | the `codefall` command installs skills, settings, and hooks | a plugin or a copy of seven folders |
+| Setup | the `codefall` command installs skills, settings, and hooks | a plugin, or a copy of seven folders |
 | Tasks | beads in Beads, with a dependency graph | a table in the plan |
 | Bugs | beads | one file, `docs/bugs.md` |
 | Delivery | a pull request for each task | commits on a feature branch, and no pull request |
