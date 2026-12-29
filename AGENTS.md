@@ -36,6 +36,9 @@ skills as a plugin or by copying the folders.
   reports, and the main session records.
 - Documents are numbered: `CONCEPT-NNN`, `SPEC-NNN`, `PLAN-NNN`, `ADR-NNN`, `BUG-NNN`.
 - No skill pushes, opens a pull request, or merges into the default branch.
+- Every skill commits what it writes as soon as it is written, checks with `git status --short`
+  that the commit landed, and gives the commit's short hash in its report. A skill never leaves
+  work uncommitted while it waits for the person, and it stops when git refuses a commit.
 - A skill works in Claude Code and in Codex. Where the two differ, the skill gives both ways.
 - The plugin's version is the same in `.claude-plugin/plugin.json` and
   `.codex-plugin/plugin.json`. Change both together.

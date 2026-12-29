@@ -100,6 +100,13 @@ tested.
   bug with `Found by: implement`.
 - Conceptualize draws no mockup unless the person asks for one.
 - Each skill commits the documents it writes, on the current branch, and never pushes.
+- A spec and a plan are committed as `Draft` as soon as they are written, and again when they
+  become `Ready`. The first version committed only on approval, and a person who approved by
+  running the next skill left the document uncommitted.
+- `cfl-conceptualize` runs `git init` when the directory is not a repository. The first version
+  skipped the commit there.
+- Each skill checks its commit with `git status --short`, reports the short hash, and stops when
+  git refuses the commit.
 - The feature branch is `feat/SPEC-NNN-<slug>`. Worktrees live under `.cfl/`, which is kept out of
   git through `.git/info/exclude`. A worker's branch is `cfl/SPEC-NNN/<task>`, merged with
   `--no-ff` so its commits stay visible.

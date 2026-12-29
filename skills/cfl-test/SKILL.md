@@ -78,18 +78,21 @@ Do not fix the product here.
 
 ### 6. Commit
 
-Commit the tests, the runner's configuration, and `docs/bugs.md`, with a `test:` message.
+Commit the tests, the runner's configuration, and `docs/bugs.md`, with a `test:` message, such as
+`test: add end-to-end tests for SPEC-001`. Run `git status --short` to confirm nothing this step
+wrote is still listed. When git refuses the commit, stop and say why.
 
 ### 7. Report
 
 Show a table with one row for each criterion: its identifier, `pass`, `fail`, or `not covered`,
-and the bug filed for a failure. Then the count of open bugs. End with the next step:
+and the bug filed for a failure. Then the count of open bugs and the commit's short hash. End with the next step:
 `/cfl-implement SPEC-NNN` when a bug is open, and when none is, say the spec's criteria all pass
 and the branch is ready for the person to read.
 
 ## Rules
 
 - This session writes the bug file. No agent it starts does.
+- Work an earlier step left uncommitted is committed first, with a message that says what it is.
 - A failing test is never deleted, skipped, or loosened to make a run pass.
 - Every test names the criterion it checks, so a failure points at one line of the spec.
 - A test asserts what the criterion says and nothing more.

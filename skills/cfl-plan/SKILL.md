@@ -25,8 +25,9 @@ project.
 
 ### 1. Read before designing
 
-- The spec. When its status is `Draft`, ask the person to approve it or say what to change, and
-  run `cfl-specify` for the change.
+- The spec. When its status is `Draft`, ask the person to approve it or say what to change. On
+  approval, set its status to `Ready` with the date and commit that. For a change, run
+  `cfl-specify`.
 - `AGENTS.md`, for the project's rules and commands.
 - Every ADR in `docs/adrs/`. An accepted ADR is a constraint on the design, not a suggestion.
 - The code the work touches.
@@ -67,16 +68,25 @@ For each ADR, read `templates/ADR.md` and number it one past the highest `ADR-NN
 `docs/adrs/`. An accepted ADR is never edited afterward. A decision that changes later gets a new
 ADR that supersedes the old one.
 
-### 5. Get it approved
+### 5. Commit the draft
 
-Show the plan with its status `Draft`, and the ADRs. Change what the person asks to change. When
-they approve, set the plan's status to `Ready` with the date, and commit the plan and the ADRs on
-the current branch with a `docs:` message.
+Commit the plan and the ADRs as soon as they are written, with the plan's status `Draft`, on the
+current branch, with a `docs:` message that names the plan, such as
+`docs: add PLAN-001 short links`.
 
-### 6. Report
+- Run `git status --short` after the commit. The files this step wrote are no longer listed.
+- When git refuses the commit, stop and say why, with the fix. Do not go on with the work
+  uncommitted.
 
-Say where the plan is, how many tasks it holds, how many can run at the same time, and which ADRs
-were written. End with the next step: `/cfl-implement SPEC-NNN`.
+### 6. Get it approved
+
+Show the plan and the ADRs. Change what the person asks to change, and commit each change. When
+they approve, set the plan's status to `Ready` with the date and commit that.
+
+### 7. Report
+
+Say where the plan is, its commits' short hashes, how many tasks it holds, how many can run at the
+same time, and which ADRs were written. End with the next step: `/cfl-implement SPEC-NNN`.
 
 ## Rules
 
@@ -86,3 +96,6 @@ were written. End with the next step: `/cfl-implement SPEC-NNN`.
   Status column.
 - A plan describes the design. It holds no code beyond a signature or a short example.
 - A task with no acceptance criterion behind it is setup, and says so in its Criteria cell.
+- Everything this skill writes is committed before it reports, and the report gives each commit's
+  short hash. Work is never left uncommitted to wait for an answer.
+- Work an earlier step left uncommitted is committed first, with a message that says what it is.

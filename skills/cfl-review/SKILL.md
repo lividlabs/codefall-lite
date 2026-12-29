@@ -64,18 +64,23 @@ the report.
 
 Read `../cfl-specify/reference/bugs.md`. Write one entry for each kept finding, with `Found by`
 set to `review` and the spec when there is one. `Evidence` names the file, the line, and the rule
-or ADR. The acceptance criteria say what is true once the code follows the rule. Commit the file
-with a `docs:` message.
+or ADR. The acceptance criteria say what is true once the code follows the rule.
+
+Commit the file with a `docs:` message, such as `docs: record review findings for SPEC-001`, and
+run `git status --short` to confirm it is no longer listed. When git refuses the commit, stop and
+say why.
 
 ### 5. Report
 
-List each bug filed with its identifier and one line, then each finding dropped with its reason.
+List each bug filed with its identifier and one line, the commit's short hash, then each finding
+dropped with its reason.
 Say so plainly when the reviewer found nothing. End with the next step: `/cfl-test SPEC-NNN` when
 no test run has followed these changes, otherwise `/cfl-implement SPEC-NNN` to fix what is open.
 
 ## Rules
 
 - This session writes the bug file. The reviewer never does.
+- Work an earlier step left uncommitted is committed first, with a message that says what it is.
 - A finding about style the project holds no rule for is dropped.
 - A finding is never fixed here. Fixing is `cfl-implement`'s, so the fix gets a test and a commit
   of its own.

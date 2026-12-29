@@ -49,7 +49,7 @@ go to step 4.
 
 - The plan, and the spec it names. A spec with no plan: run `cfl-plan` for it in this run, and
   continue once the person approves the plan. A plan whose status is `Draft`: ask the person to
-  approve it or say what to change.
+  approve it or say what to change, and on approval set its status to `Ready` and commit that.
 - `AGENTS.md`, for the rules and the commands that build, test, and check the project.
 - The ADRs in `docs/adrs/`.
 - `docs/bugs.md`, for open entries that belong to this spec.
@@ -60,6 +60,9 @@ Work out what this pass will build: the tasks whose status is `todo`, in the ord
 dependencies allow, then the open bugs. Show it in a few lines, with the waves and how many tasks
 each holds when the plan allows more than one at a time. Then ask, in one question, only what the
 person has not said: waves or serial, and how many rounds.
+
+Start from a clean working tree. Run `git status --short`, and commit work an earlier step left
+uncommitted, with a message that says what it is, before building anything.
 
 Make sure the work is on a feature branch. On the default branch, create `feat/SPEC-NNN-<slug>`
 and switch to it, or `fix/BUG-NNN-<slug>` for a bug named on its own. On any other branch, stay on
@@ -75,7 +78,7 @@ Serially, for each task in order:
 2. Run the project's checks: the tests, and the build or type check when it has one.
 3. Commit as each piece is finished, with a conventional message that names the task, such as
    `feat(T3): compute the order total with tax`. Several small commits for one task are better
-   than one large one.
+   than one large one. After each commit, `git status --short` lists nothing from that piece.
 4. Set the task's Status to `done` in the plan's table and commit that.
 
 In waves, read `reference/waves.md` and follow it. This session makes the worktrees, starts the
@@ -113,8 +116,8 @@ another round to build: say so and do not ask.
 
 ### 7. Report
 
-Say what was built: the tasks finished, the bugs fixed, the commits, and what is still open. Name
-the branch. End with the next step: `/cfl-review SPEC-NNN` after a pass with no loop, or reading
+Say what was built: the tasks finished, the bugs fixed, each commit's short hash and subject, and
+what is still open. Name the branch. End with the next step: `/cfl-review SPEC-NNN` after a pass with no loop, or reading
 the branch when the last round left nothing open.
 
 ## Rules
@@ -122,6 +125,8 @@ the branch when the last round left nothing open.
 - This session is the only writer of the plan's task table and of `docs/bugs.md`. A worker reports
   and this session records.
 - Every task and every fix comes with a test. Code with no test for it is not done.
+- Every task and every fix is committed when it is finished, and no pass ends with uncommitted
+  work. When git refuses a commit, stop and say why, with the fix.
 - Never change an acceptance criterion or a test to make a check pass. A criterion that is wrong
   goes back to the person.
 - Work stays on the feature branch. This skill does not push, open a pull request, or merge into

@@ -59,15 +59,25 @@ or found. A question nobody answered goes under Open questions, never answered b
 Number the document one past the highest `CONCEPT-NNN` in `docs/concepts/`, starting at `001`. The
 slug is two to four words from the title.
 
-### 4. Show it and commit it
+### 4. Commit the concept
 
-Show the document. Change what the person asks to change. Commit it on the current branch with a
-`docs:` message, when the directory is a git repository.
+Commit the document as soon as it is written, on the current branch, with a `docs:` message that
+names it, such as `docs: add CONCEPT-001 link shortener`.
 
-### 5. Report
+- A directory that is not a git repository gets `git init` first.
+- Run `git status --short` after the commit. The files this step wrote are no longer listed.
+- When git refuses the commit, stop and say why, with the fix. A new machine needs
+  `git config --global user.name` and `git config --global user.email` set before its first
+  commit.
 
-Say where the document is and what is still open. End with the next step: `/cfl-scaffold` when the
-project does not exist yet, otherwise `/cfl-specify CONCEPT-NNN`.
+### 5. Show it
+
+Show the document. Change what the person asks to change, and commit each change.
+
+### 6. Report
+
+Say where the document is, its commit's short hash, and what is still open. End with the next
+step: `/cfl-scaffold` when the project does not exist yet, otherwise `/cfl-specify CONCEPT-NNN`.
 
 ## Rules
 
@@ -75,3 +85,5 @@ project does not exist yet, otherwise `/cfl-specify CONCEPT-NNN`.
 - Never invent an answer. An unknown is recorded as an open question.
 - Keep the person's words where they are clear.
 - Material the person brought is cited under Sources with its path or link.
+- Everything this skill writes is committed before it reports, and the report gives each commit's
+  short hash. Work is never left uncommitted to wait for an answer.
