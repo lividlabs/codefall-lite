@@ -43,6 +43,8 @@ tested.
 - It sets up no boundary linter.
 - Its reference files cover TypeScript, JavaScript, and React only, because the language of a
   session cannot be known ahead of time.
+- A TypeScript project with an app wires its parts with Inversify from the start, which is
+  Codefall's rule.
 
 **Implement**
 
@@ -84,15 +86,6 @@ tested.
 
 ## Chosen while building, not confirmed
 
-**Open question put to the owner**
-
-- **Wiring.** The scaffold's ADR and its TypeScript reference say the parts are connected by hand
-  at the entry point, and name Inversify as the container to move to when asked. Codefall's rule
-  for a TypeScript project with an app is Inversify from the start. The owner was asked and has
-  not answered. Changing it touches `skills/cfl-scaffold/reference/typescript.md` only.
-
-**Other choices**
-
 - No skill states a time budget or a cap on its questions. Each says to ask only what changes the
   result.
 - There is no shared directory. A file two skills need lives in the skill that owns it, and the
@@ -113,6 +106,8 @@ tested.
 - Implement runs `cfl-plan` itself when a spec has no plan.
 - A spec and a plan are `Draft` until the person approves them, then `Ready`.
 - Code is grouped by component with the four layers inside each, as in Codefall.
+- A JavaScript project, and a project in a language with no reference file, connects its parts
+  by hand at the entry point unless the person names a container.
 - Scaffold writes a `CLAUDE.md` that holds `@AGENTS.md` when the project has none, so Claude Code
   reads the same rules as Codex.
 - The repository root is the plugin, named `cfl`, so the plugin's commands are `/cfl:cfl-specify`
@@ -126,3 +121,4 @@ tested.
   Codefall's `run-worker.sh` and has not been run from these skills.
 - Codex's user-level skills directory is taken to be `~/.agents/skills`.
 - The plugin install has not been tried from the published repository.
+- The Inversify setup in the TypeScript reference has not been run in a new project.

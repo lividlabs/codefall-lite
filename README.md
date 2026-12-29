@@ -141,7 +141,7 @@ Scaffold records Clean Architecture and dependency injection, in any language:
 - Dependencies point inward only. A use case owns the interfaces it needs, and an outer layer
   implements them.
 - A class receives its collaborators through its constructor and never creates them. The parts
-  are connected in one place, at the entry point.
+  are connected in one place, at the entry point. A TypeScript project does this with Inversify.
 
 Scaffold installs no linter for these rules. Review is what checks the code against them.
 
